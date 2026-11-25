@@ -17,9 +17,9 @@ Teams that build user interfaces independently have no supported way to contribu
 - A Cloud Infrastructure Admin manages whether deployed plugins are enabled or disabled through deployment configuration. Once a plugin is deployed and enabled/configured, OSAC UI starts loading it; no separate approval step is required. [Jira: OSAC-8220, Clarify: R3.Q1]
 - A compatible update to a remote page can be deployed without rebuilding OSAC UI. The plugin API may change, and this increment provides no compatibility guarantee. [Jira: OSAC-8220, Clarify: R1.Q3]
 - If a plugin or an individual extension cannot load, OSAC UI displays an error message at a placement determined by that extension. Built-in pages and other successfully loaded extensions from the same plugin remain available. [Jira: OSAC-8220, Clarify: R1.Q4, R2.Q4]
-- Extension pages can use their associated backend services with requests authenticated and authorized as the current user. [Clarify: R1.Q5]
+- The OSAC UI proxy forwards the current user's token to an extension's BFF so the BFF can perform authentication and authorization checks. [Clarify: R1.Q5]
 - Documentation explains how to build, register, enable, disable, and version plugins; the current route and navigation behavior; and the rules for trusting remote bundles. It states that deployment and enable/configuration are sufficient for OSAC UI to load a plugin without separate approval, and that the plugin API may change without a compatibility guarantee. [Jira: OSAC-8220, Clarify: R1.Q3, R3.Q1]
-- Automated integration coverage verifies page loading, extension-specific access, load-failure isolation, and authenticated requests to an extension backend. [Jira: OSAC-8220, Clarify: R1.Q2, R1.Q5, R2.Q4]
+- Automated integration coverage verifies page loading, extension-specific access, load-failure isolation, and that requests proxied to an extension's BFF include the current user's token. [Jira: OSAC-8220, Clarify: R1.Q2, R1.Q5, R2.Q4]
 
 ## Out of Scope
 
@@ -46,6 +46,6 @@ Teams that build user interfaces independently have no supported way to contribu
 ## Provenance
 
 Authored: revise @ prd 0.11.5 - cd88680, workspace plugins @ 0b03fe65e
-Phases: draft, revise, revise
+Phases: draft, revise, revise, revise
 
-<!-- ai-workflow-provenance:{"schema_version":1,"provenance_kind":"session","workflow":"prd","workflow_version":"0.11.5","ai_workflows":"cd88680","source_repo":"0b03fe65e","source_repo_branch":"plugins","commits_behind_main":0,"commits_ahead_main":204,"main_ref":"main","phases":["draft","revise","revise"],"authoring_modes":["skill"],"context_changed":false,"origin_untracked":false} -->
+<!-- ai-workflow-provenance:{"schema_version":1,"provenance_kind":"session","workflow":"prd","workflow_version":"0.11.5","ai_workflows":"cd88680","source_repo":"0b03fe65e","source_repo_branch":"plugins","commits_behind_main":0,"commits_ahead_main":204,"main_ref":"main","phases":["draft","revise","revise","revise"],"authoring_modes":["skill"],"context_changed":false,"origin_untracked":false} -->
